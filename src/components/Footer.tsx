@@ -19,7 +19,7 @@ export function Footer({
   onScrollToLocation
 }: FooterProps) {
   return (
-    <footer className="bg-zinc-950 text-zinc-400 text-xs border-t border-zinc-800/80 pt-16 pb-24 sm:pb-16 relative">
+    <footer className="bg-zinc-950/85 text-zinc-400 text-xs border-t border-zinc-800/80 pt-16 pb-24 sm:pb-16 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Main 4-Column Footer Grid */}

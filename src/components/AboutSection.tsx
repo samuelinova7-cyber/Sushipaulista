@@ -8,7 +8,7 @@ interface AboutSectionProps {
 
 export function AboutSection({ onOpenMenu }: AboutSectionProps) {
   return (
-    <section id="sobre-nos" className="py-16 md:py-20 bg-zinc-950 relative overflow-hidden border-b border-zinc-800/80">
+    <section id="sobre-nos" className="py-16 md:py-20 bg-zinc-950/70 relative overflow-hidden border-b border-zinc-800/80">
       {/* Background Japanese kanji watermark */}
       <div className="absolute right-10 top-1/2 -translate-y-1/2 text-zinc-900/40 font-['Yuji_Boku',serif] text-9xl select-none pointer-events-none">
         匠心

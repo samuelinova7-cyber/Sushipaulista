@@ -55,7 +55,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 1,
     question: "Qual é o seu nível de experiência com comida japonesa?",
     subtitle: "Selecione a opção que melhor define seu paladar:",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789510783/grok-video-2b3743a1-4e46-416e-9362-d7c5fa4bc3cd.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378028/grok-video-2b3743a1-4e46-416e-9362-d7c5fa4bc3cd.mp4",
     options: [
       {
         letter: 'A',
@@ -87,7 +87,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 2,
     question: "O que não pode faltar no seu pedido?",
     subtitle: "O detalhe essencial que conquista seu coração:",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789510874/grok-video-35c6b314-f1f9-41a7-a8af-f16a4e4dfae5.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378025/grok-video-35c6b314-f1f9-41a7-a8af-f16a4e4dfae5.mp4",
     options: [
       {
         letter: 'A',
@@ -119,7 +119,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 3,
     question: "Qual é o tamanho da sua fome hoje?",
     subtitle: "Escolha a proporção ideal para matar sua vontade:",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789510899/grok-video-22d4018f-907f-4bc3-bc9a-a56f3f0eca13.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378023/grok-video-22d4018f-907f-4bc3-bc9a-a56f3f0eca13.mp4",
     options: [
       {
         letter: 'A',
@@ -151,7 +151,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 4,
     question: "Qual acompanhamento/estilo você prefere além do sushi tradicional?",
     subtitle: "Aquele item que fecha a refeição com chave de ouro:",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789510922/grok-video-cd90fcaf-02e7-4312-94a9-c2e9fc478139.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378023/grok-video-cd90fcaf-02e7-4312-94a9-c2e9fc478139.mp4",
     options: [
       {
         letter: 'A',
@@ -183,7 +183,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 5,
     question: "Qual é o momento perfeito para comer Sushi Paulista?",
     subtitle: "Qualquer hora é boa, mas hoje é especial:",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789510961/Chef_speaking_about_sushi_20260915190309.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797377949/Chef_speaking_about_sushi_20260915190309.mp4",
     options: [
       {
         letter: 'A',
@@ -215,7 +215,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 6,
     question: "O que você prioriza na hora de escolher um restaurante?",
     subtitle: "A sua garantia de uma experiência gastronômica impecável:",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789510983/Questioning_restaurant_choice_pr__20260915191832.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797377940/Questioning_restaurant_choice_pr__20260915191832.mp4",
     options: [
       {
         letter: 'A',
@@ -523,7 +523,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: "Mega Combo 50 Peças Sendo Montado",
     caption: "Menos arroz 🍚 e MUITO RECHEIO 🍣! Olha o capricho do nosso Chef preparando o Mega Combo 50 Peças de hoje em Águas Belas!",
     imageUrl: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=700&h=1240&q=85",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789337156/SnapInsta.to_AQO1Cyl5-FG1z5vFhuGjEcZDKrUR_aIrNvSwPXJuk29pt4IWqMiI_mXaR2_44avCHVhtzDY_qlZsIl0_W64EF2kbQcCMyAGZNLIv5JI.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378060/SnapInsta.to_AQO1Cyl5-FG1z5vFhuGjEcZDKrUR_aIrNvSwPXJuk29pt4IWqMiI_mXaR2_44avCHVhtzDY_qlZsIl0_W64EF2kbQcCMyAGZNLIv5JI.mp4",
     views: "24.8k",
     likes: "1.4k",
     commentsCount: "86",
@@ -537,7 +537,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: "O Crocante Incomparável do Hot Roll",
     caption: "Aumente o som e ouça a crocância da farinha Panko japonesa com o salmão cremoso e molho tarê especial! 🔥",
     imageUrl: "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=700&h=1240&q=85",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789337156/SnapInsta.to_AQMZbAyZ1P4Ct-KrNfNUMqDdQ3d-0mqJSUwbk3NSRyZE9PvwGRPJJjCgNz-jXmfV7KPGfG-yvOiHhg5mlUTkmU1fhbuNz-mPhsj6Ikc.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378027/SnapInsta.to_AQMZbAyZ1P4Ct-KrNfNUMqDdQ3d-0mqJSUwbk3NSRyZE9PvwGRPJJjCgNz-jXmfV7KPGfG-yvOiHhg5mlUTkmU1fhbuNz-mPhsj6Ikc.mp4",
     views: "38.2k",
     likes: "2.1k",
     commentsCount: "142",
@@ -551,7 +551,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: "Corte Preciso de Salmão Fresco",
     caption: "Técnica adquirida em anos na Av. Paulista em São Paulo. Fatias espessas de sashimi com frescor rigoroso do dia ✨",
     imageUrl: "https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=700&h=1240&q=85",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789337163/SnapInsta.to_AQOMVUzWCUrJ2JFi1Oe2fsEiB1JJIYJdJCpoIafuLxyOlZe0Pu1FtVABL1cdYpyahzmMKRuYKJ--VsG-YWWm0kKDnjcy4eymEzyVlj4.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378057/SnapInsta.to_AQOMVUzWCUrJ2JFi1Oe2fsEiB1JJIYJdJCpoIafuLxyOlZe0Pu1FtVABL1cdYpyahzmMKRuYKJ--VsG-YWWm0kKDnjcy4eymEzyVlj4.mp4",
     views: "19.5k",
     likes: "980",
     commentsCount: "54",
@@ -565,7 +565,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: "Temaki Transbordando Salmão e Cream Cheese",
     caption: "Alga nori crocante e quase nada de arroz. Aqui é puro recheio de verdade! Quem aí aguenta comer dois desse? 🍙🤤",
     imageUrl: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=700&h=1240&q=85",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789337164/SnapInsta.to_AQOreuZIeFzcowi9VMCjBwmxAMZrBaL-Kt3l2JcEIIyRmqc8WrRSKkPEhqZtQVETiI58o_UXd3zvDHBK34ERTJQhq9VzCVfS1k3O0yo.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378059/SnapInsta.to_AQOreuZIeFzcowi9VMCjBwmxAMZrBaL-Kt3l2JcEIIyRmqc8WrRSKkPEhqZtQVETiI58o_UXd3zvDHBK34ERTJQhq9VzCVfS1k3O0yo.mp4",
     views: "31.9k",
     likes: "1.8k",
     commentsCount: "119",
@@ -579,7 +579,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: "Combo 20 Peças: O Queridinho do Jantar",
     caption: "Perfeito para o seu jantar de terça a domingo! Salmão fresquinho, niguiris impecáveis e aquele toque paulista 🥰",
     imageUrl: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&h=1240&q=85",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789337177/SnapInsta.to_AQOpwO5gkNw6973CRXrlh_UZ9jKcgNjmnMZHjjy7CJxq8SoNPZ_D5gW0Yl4fu50m2x2bC1qcnc6Yxe4IyQUscDzO4Q32-qVCVc6YOX4.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378036/SnapInsta.to_AQOpwO5gkNw6973CRXrlh_UZ9jKcgNjmnMZHjjy7CJxq8SoNPZ_D5gW0Yl4fu50m2x2bC1qcnc6Yxe4IyQUscDzO4Q32-qVCVc6YOX4.mp4",
     views: "16.4k",
     likes: "820",
     commentsCount: "43",
@@ -593,7 +593,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: "Dyo Maçaricado com Geleia Artesanal",
     caption: "Finalização no maçarico com aroma irresistível e toque de pimenta suave. Uma explosão de sabor na sua boca! 🔥🌶️",
     imageUrl: "https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=700&h=1240&q=85",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789337554/SnapInsta.to_AQN66wKnVnL-jbqhplGnQkO6hzT-O7oMemLulkBRdcyulKqoLKs7kBjsnjNXwQwd5OML4-1rBpGXgne6iwkBPgYwPe5Sv1iksdK-27c.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378029/SnapInsta.to_AQN66wKnVnL-jbqhplGnQkO6hzT-O7oMemLulkBRdcyulKqoLKs7kBjsnjNXwQwd5OML4-1rBpGXgne6iwkBPgYwPe5Sv1iksdK-27c.mp4",
     views: "27.1k",
     likes: "1.5k",
     commentsCount: "97",
@@ -607,7 +607,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: "Bastidores e Preparo no Sushi Paulista",
     caption: "Todo o rigor e frescor que você merece em cada combo entregue em Águas Belas! 🍣🥢",
     imageUrl: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&h=1240&q=85",
-    videoUrl: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789337553/SnapInsta.to_AQPec4rFEntpnU-ry6RPKKDQyOU-RLpdWI4nHfyKvZ46xgDgPDS156rKonUXTm9w8pemAGKtRmZyclHn2zO8GFWR9VUkvCLAvTPAp6w.mp4",
+    videoUrl: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378027/SnapInsta.to_AQPec4rFEntpnU-ry6RPKKDQyOU-RLpdWI4nHfyKvZ46xgDgPDS156rKonUXTm9w8pemAGKtRmZyclHn2zO8GFWR9VUkvCLAvTPAp6w.mp4",
     views: "21.3k",
     likes: "1.1k",
     commentsCount: "68",

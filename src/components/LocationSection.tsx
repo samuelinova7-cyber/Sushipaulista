@@ -30,7 +30,7 @@ export function LocationSection({ onOpenMenu }: LocationSectionProps) {
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Av. Coronel Constantino, 56, Águas Belas - PE")}`;
 
   return (
-    <section id="localizacao" className="py-16 md:py-20 bg-zinc-950 border-b border-zinc-800/80 relative">
+    <section id="localizacao" className="py-16 md:py-20 bg-zinc-950/70 border-b border-zinc-800/80 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Section Header */}

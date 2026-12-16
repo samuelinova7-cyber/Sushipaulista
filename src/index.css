@@ -86,4 +86,84 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* Floating sushi & Japanese culinary background particle animations */
+  @keyframes sushiFloatUp {
+    0% {
+      transform: translate3d(0, 108vh, 0) rotate(-10deg) scale(0.9);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    50% {
+      transform: translate3d(24px, 48vh, 0) rotate(10deg) scale(1.04);
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(-18px, -16vh, 0) rotate(-12deg) scale(0.92);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sushiFloatUpReverse {
+    0% {
+      transform: translate3d(0, 108vh, 0) rotate(12deg) scale(0.88);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    50% {
+      transform: translate3d(-26px, 46vh, 0) rotate(-10deg) scale(1.05);
+      opacity: 1;
+    }
+    88% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(20px, -16vh, 0) rotate(14deg) scale(0.9);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sushiAmbientDrift {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) rotate(-6deg);
+    }
+    33% {
+      transform: translate3d(16px, -22px, 0) rotate(8deg);
+    }
+    66% {
+      transform: translate3d(-14px, -10px, 0) rotate(-4deg);
+    }
+  }
+
+  .animate-sushi-rise-1 {
+    animation: sushiFloatUp 22s linear -4s infinite;
+  }
+  .animate-sushi-rise-2 {
+    animation: sushiFloatUpReverse 26s linear -11s infinite;
+  }
+  .animate-sushi-rise-3 {
+    animation: sushiFloatUp 30s linear -19s infinite;
+  }
+  .animate-sushi-rise-4 {
+    animation: sushiFloatUpReverse 24s linear -7s infinite;
+  }
+  .animate-sushi-rise-5 {
+    animation: sushiFloatUp 28s linear -23s infinite;
+  }
+  .animate-sushi-rise-6 {
+    animation: sushiFloatUpReverse 20s linear -15s infinite;
+  }
+  .animate-sushi-drift-slow {
+    animation: sushiAmbientDrift 12s ease-in-out infinite;
+  }
+  .animate-sushi-drift-alt {
+    animation: sushiAmbientDrift 15s ease-in-out -6s infinite reverse;
+  }
 }

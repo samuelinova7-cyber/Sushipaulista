@@ -23,7 +23,7 @@ export function HeroSection({ onOpenMenu, onScrollToQuiz, onScrollToLocation }: 
   };
 
   return (
-    <section className="relative overflow-hidden pt-6 pb-16 md:py-20 lg:py-24 border-b border-zinc-800/80 bg-radial-[at_top_center] from-rose-950/20 via-zinc-950 to-zinc-950">
+    <section className="relative overflow-hidden pt-6 pb-16 md:py-20 lg:py-24 border-b border-zinc-800/80 bg-radial-[at_top_center] from-rose-950/25 via-zinc-950/70 to-zinc-950/75">
       {/* Subtle Japanese Aesthetic Background Elements */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-rose-600/10 blur-[120px] pointer-events-none rounded-full" />
       <div className="absolute -top-10 right-5 text-zinc-900/60 font-['Yuji_Boku',serif] text-8xl md:text-9xl select-none pointer-events-none opacity-40">

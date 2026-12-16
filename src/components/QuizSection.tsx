@@ -41,18 +41,18 @@ export function QuizSection({ onOpenMenu }: QuizSectionProps) {
   const introMediaList = [
     {
       type: 'video' as const,
-      url: "https://res.cloudinary.com/h8uymlg5/video/upload/v1789510761/grok-video-2507bf03-7945-4d47-b3ea-e8736a23cc6c.mp4",
+      url: "https://res.cloudinary.com/oqklfye9/video/upload/v1797378025/grok-video-2507bf03-7945-4d47-b3ea-e8736a23cc6c_1.mp4",
       label: "Especialidades Sushi Paulista • Águas Belas"
     },
     {
       type: 'image' as const,
-      url: "https://res.cloudinary.com/mbpsuaz1/image/upload/v1789323883/WhatsApp_Image_2026-09-13_at_3.05.08_PM.jpg",
-      label: "Combinados Exclusivos do Chef"
+      url: "https://res.cloudinary.com/oqklfye9/image/upload/v1797378057/WhatsApp_Image_2026-09-13_at_2.21.39_PM.jpg",
+      label: "Padrão SP: Menos Arroz + Salmão Fresco"
     },
     {
       type: 'image' as const,
-      url: "https://res.cloudinary.com/mbpsuaz1/image/upload/v1789323883/WhatsApp_Image_2026-09-13_at_2.21.39_PM.jpg",
-      label: "Padrão SP: Menos Arroz + Salmão Fresco"
+      url: "https://res.cloudinary.com/oqklfye9/image/upload/v1797378056/WhatsApp_Image_2026-09-13_at_3.05.08_PM.jpg",
+      label: "Combinados Exclusivos do Chef"
     }
   ];
 
@@ -228,7 +228,7 @@ export function QuizSection({ onOpenMenu }: QuizSectionProps) {
   };
 
   return (
-    <section id="quiz-sushi" className="py-6 sm:py-10 bg-zinc-950 relative overflow-hidden border-b border-zinc-800/80">
+    <section id="quiz-sushi" className="py-6 sm:py-10 bg-zinc-950/70 relative overflow-hidden border-b border-zinc-800/80">
       {/* Background Decorative Lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-rose-600/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute left-6 top-6 text-zinc-900/40 font-['Yuji_Boku',serif] text-7xl select-none pointer-events-none">

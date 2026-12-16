@@ -4,7 +4,7 @@ import { RESTAURANT_INFO, REVIEWS_LIST, INSTAGRAM_REELS } from '../data/restaura
 import { InstagramReel } from '../types';
 import { playClickSound, playHoverTick, playSwipeWhoosh } from '../utils/soundEffects';
 
-export function SocialAndReviewSection() {
+export function InstagramReelsSection() {
   const [isPaused, setIsPaused] = useState(false);
   const [selectedReel, setSelectedReel] = useState<InstagramReel | null>(null);
   
@@ -13,13 +13,6 @@ export function SocialAndReviewSection() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
-
-  // Google Reviews Carousel refs & state
-  const reviewsCarouselRef = useRef<HTMLDivElement>(null);
-  const [isReviewsPaused, setIsReviewsPaused] = useState(false);
-  const [isReviewsDragging, setIsReviewsDragging] = useState(false);
-  const [reviewsStartX, setReviewsStartX] = useState(0);
-  const [reviewsScrollLeft, setReviewsScrollLeft] = useState(0);
 
   // Auto-scroll loop for Instagram Reels
   useEffect(() => {
@@ -49,34 +42,6 @@ export function SocialAndReviewSection() {
     return () => cancelAnimationFrame(animationFrameId);
   }, [isPaused, isDragging]);
 
-  // Auto-scroll loop for Google Reviews (side-by-side auto moving)
-  useEffect(() => {
-    let animationFrameId: number;
-    let lastTime = performance.now();
-
-    const reviewScrollLoop = (time: number) => {
-      const delta = time - lastTime;
-      lastTime = time;
-
-      if (!isReviewsPaused && !isReviewsDragging && reviewsCarouselRef.current) {
-        const scrollAmount = (delta / 1000) * 35; // smooth marquee speed
-        reviewsCarouselRef.current.scrollLeft += scrollAmount;
-
-        if (
-          reviewsCarouselRef.current.scrollLeft >=
-          reviewsCarouselRef.current.scrollWidth - reviewsCarouselRef.current.clientWidth - 10
-        ) {
-          reviewsCarouselRef.current.scrollLeft = 0;
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(reviewScrollLoop);
-    };
-
-    animationFrameId = requestAnimationFrame(reviewScrollLoop);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [isReviewsPaused, isReviewsDragging]);
-
   // Drag-to-scroll Mouse handlers for Reels
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!carouselRef.current) return;
@@ -98,27 +63,6 @@ export function SocialAndReviewSection() {
     carouselRef.current.scrollLeft = scrollLeft - walk;
   };
 
-  // Drag-to-scroll Mouse handlers for Google Reviews
-  const handleReviewMouseDown = (e: React.MouseEvent) => {
-    if (!reviewsCarouselRef.current) return;
-    setIsReviewsDragging(true);
-    setReviewsStartX(e.pageX - reviewsCarouselRef.current.offsetLeft);
-    setReviewsScrollLeft(reviewsCarouselRef.current.scrollLeft);
-    playSwipeWhoosh();
-  };
-
-  const handleReviewMouseUp = () => {
-    setIsReviewsDragging(false);
-  };
-
-  const handleReviewMouseMove = (e: React.MouseEvent) => {
-    if (!isReviewsDragging || !reviewsCarouselRef.current) return;
-    e.preventDefault();
-    const x = e.pageX - reviewsCarouselRef.current.offsetLeft;
-    const walk = (x - reviewsStartX) * 1.5;
-    reviewsCarouselRef.current.scrollLeft = reviewsScrollLeft - walk;
-  };
-
   // Scroll manually left or right for Reels
   const handleScrollManual = (direction: 'left' | 'right') => {
     if (!carouselRef.current) return;
@@ -131,27 +75,15 @@ export function SocialAndReviewSection() {
     });
   };
 
-  // Scroll manually left or right for Reviews
-  const handleReviewScrollManual = (direction: 'left' | 'right') => {
-    if (!reviewsCarouselRef.current) return;
-    playClickSound();
-    playSwipeWhoosh();
-    const scrollOffset = 320;
-    reviewsCarouselRef.current.scrollBy({
-      left: direction === 'left' ? -scrollOffset : scrollOffset,
-      behavior: 'smooth'
-    });
-  };
-
   return (
-    <section id="redes-sociais-avaliacoes" className="py-16 md:py-24 bg-zinc-900/40 border-b border-zinc-800/80 relative overflow-hidden">
+    <section id="redes-sociais-avaliacoes" className="py-16 md:py-20 bg-zinc-900/35 border-b border-zinc-800/80 relative overflow-hidden">
       
       {/* Background Japanese Watermark */}
       <div className="absolute right-6 top-10 text-zinc-900/50 font-['Yuji_Boku',serif] text-8xl select-none pointer-events-none">
         映像
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -160,10 +92,10 @@ export function SocialAndReviewSection() {
             <span>Vídeos Oficiais & Comunidade</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white font-['Cinzel',serif] tracking-tight">
-            Instagram Reels & Avaliações Google
+            Instagram Reels • Bastidores & Combos
           </h2>
           <p className="text-sm sm:text-base text-zinc-400">
-            Acompanhe nossos vídeos exclusivos do preparo dos combos em Águas Belas e confira as 10 avaliações 5 estrelas dos nossos clientes!
+            Acompanhe nossos vídeos exclusivos do preparo dos combos em Águas Belas com o padrão de qualidade de São Paulo!
           </p>
         </div>
 
@@ -355,8 +287,147 @@ export function SocialAndReviewSection() {
 
         </div>
 
+      </div>
+
+      {/* Reel Preview Modal with Cloudinary Video Player */}
+      {selectedReel && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/90 backdrop-blur-md animate-in fade-in duration-200"
+          onClick={() => setSelectedReel(null)}
+        >
+          <div 
+            className="relative w-full max-w-sm rounded-3xl overflow-hidden bg-zinc-950 border border-zinc-800 shadow-2xl flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+            style={{ aspectRatio: '9/16' }}
+          >
+            {selectedReel.videoUrl ? (
+              <video
+                src={selectedReel.videoUrl}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <img
+                src={selectedReel.imageUrl}
+                alt={selectedReel.title}
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            )}
+            
+            <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10 pointer-events-auto">
+              <div className="flex items-center gap-2 text-white bg-zinc-950/80 px-3 py-1 rounded-full backdrop-blur-md">
+                <Instagram className="w-4 h-4 text-pink-400" />
+                <span className="font-bold text-xs">{RESTAURANT_INFO.instagramHandle}</span>
+              </div>
+              <button
+                onClick={() => setSelectedReel(null)}
+                className="w-8 h-8 rounded-full bg-zinc-900/90 text-zinc-300 hover:text-white flex items-center justify-center border border-white/20 cursor-pointer shadow-lg"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Bottom Modal Details */}
+            <div className="absolute bottom-4 left-4 right-4 space-y-3 z-10 bg-zinc-950/80 backdrop-blur-md p-3 rounded-2xl border border-white/10">
+              <p className="text-xs text-white leading-relaxed font-medium">
+                {selectedReel.caption}
+              </p>
+
+              <a
+                href={RESTAURANT_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playClickSound()}
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg"
+              >
+                <Instagram className="w-4 h-4" />
+                <span>Ver no Instagram Oficial</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function GoogleReviewsSection() {
+  // Google Reviews Carousel refs & state
+  const reviewsCarouselRef = useRef<HTMLDivElement>(null);
+  const [isReviewsPaused, setIsReviewsPaused] = useState(false);
+  const [isReviewsDragging, setIsReviewsDragging] = useState(false);
+  const [reviewsStartX, setReviewsStartX] = useState(0);
+  const [reviewsScrollLeft, setReviewsScrollLeft] = useState(0);
+
+  // Auto-scroll loop for Google Reviews (side-by-side auto moving)
+  useEffect(() => {
+    let animationFrameId: number;
+    let lastTime = performance.now();
+
+    const reviewScrollLoop = (time: number) => {
+      const delta = time - lastTime;
+      lastTime = time;
+
+      if (!isReviewsPaused && !isReviewsDragging && reviewsCarouselRef.current) {
+        const scrollAmount = (delta / 1000) * 35; // smooth marquee speed
+        reviewsCarouselRef.current.scrollLeft += scrollAmount;
+
+        if (
+          reviewsCarouselRef.current.scrollLeft >=
+          reviewsCarouselRef.current.scrollWidth - reviewsCarouselRef.current.clientWidth - 10
+        ) {
+          reviewsCarouselRef.current.scrollLeft = 0;
+        }
+      }
+
+      animationFrameId = requestAnimationFrame(reviewScrollLoop);
+    };
+
+    animationFrameId = requestAnimationFrame(reviewScrollLoop);
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [isReviewsPaused, isReviewsDragging]);
+
+  // Drag-to-scroll Mouse handlers for Google Reviews
+  const handleReviewMouseDown = (e: React.MouseEvent) => {
+    if (!reviewsCarouselRef.current) return;
+    setIsReviewsDragging(true);
+    setReviewsStartX(e.pageX - reviewsCarouselRef.current.offsetLeft);
+    setReviewsScrollLeft(reviewsCarouselRef.current.scrollLeft);
+    playSwipeWhoosh();
+  };
+
+  const handleReviewMouseUp = () => {
+    setIsReviewsDragging(false);
+  };
+
+  const handleReviewMouseMove = (e: React.MouseEvent) => {
+    if (!isReviewsDragging || !reviewsCarouselRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - reviewsCarouselRef.current.offsetLeft;
+    const walk = (x - reviewsStartX) * 1.5;
+    reviewsCarouselRef.current.scrollLeft = reviewsScrollLeft - walk;
+  };
+
+  // Scroll manually left or right for Reviews
+  const handleReviewScrollManual = (direction: 'left' | 'right') => {
+    if (!reviewsCarouselRef.current) return;
+    playClickSound();
+    playSwipeWhoosh();
+    const scrollOffset = 320;
+    reviewsCarouselRef.current.scrollBy({
+      left: direction === 'left' ? -scrollOffset : scrollOffset,
+      behavior: 'smooth'
+    });
+  };
+
+  return (
+    <section id="avaliacoes-google" className="py-14 md:py-20 bg-zinc-900/30 border-b border-zinc-800/80 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ================= GOOGLE REVIEWS 5.0 SECTION (10 Comentários Lado a Lado + Arrastar + Auto-Scroll) ================= */}
-        <div className="rounded-3xl bg-zinc-950 p-6 sm:p-8 border border-zinc-800/90 shadow-2xl space-y-6 relative overflow-hidden">
+        <div className="rounded-3xl bg-zinc-950/90 p-6 sm:p-8 border border-zinc-800/90 shadow-2xl space-y-6 relative overflow-hidden">
           <div className="absolute -top-16 -right-16 w-44 h-44 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Google Review Header */}
@@ -501,71 +572,16 @@ export function SocialAndReviewSection() {
           </div>
 
         </div>
-
       </div>
-
-      {/* Reel Preview Modal with Cloudinary Video Player */}
-      {selectedReel && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/90 backdrop-blur-md animate-in fade-in duration-200"
-          onClick={() => setSelectedReel(null)}
-        >
-          <div 
-            className="relative w-full max-w-sm rounded-3xl overflow-hidden bg-zinc-950 border border-zinc-800 shadow-2xl flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-            style={{ aspectRatio: '9/16' }}
-          >
-            {selectedReel.videoUrl ? (
-              <video
-                src={selectedReel.videoUrl}
-                controls
-                autoPlay
-                playsInline
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <img
-                src={selectedReel.imageUrl}
-                alt={selectedReel.title}
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-            )}
-            
-            <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10 pointer-events-auto">
-              <div className="flex items-center gap-2 text-white bg-zinc-950/80 px-3 py-1 rounded-full backdrop-blur-md">
-                <Instagram className="w-4 h-4 text-pink-400" />
-                <span className="font-bold text-xs">{RESTAURANT_INFO.instagramHandle}</span>
-              </div>
-              <button
-                onClick={() => setSelectedReel(null)}
-                className="w-8 h-8 rounded-full bg-zinc-900/90 text-zinc-300 hover:text-white flex items-center justify-center border border-white/20 cursor-pointer shadow-lg"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Bottom Modal Details */}
-            <div className="absolute bottom-4 left-4 right-4 space-y-3 z-10 bg-zinc-950/80 backdrop-blur-md p-3 rounded-2xl border border-white/10">
-              <p className="text-xs text-white leading-relaxed font-medium">
-                {selectedReel.caption}
-              </p>
-
-              <a
-                href={RESTAURANT_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => playClickSound()}
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg"
-              >
-                <Instagram className="w-4 h-4" />
-                <span>Ver no Instagram Oficial</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-
     </section>
+  );
+}
+
+export function SocialAndReviewSection() {
+  return (
+    <>
+      <InstagramReelsSection />
+      <GoogleReviewsSection />
+    </>
   );
 }
